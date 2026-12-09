@@ -4,23 +4,32 @@ Official prebuilt binary releases and SHA-256 checksums for ProofVisor (`proofvi
 
 ## Reproduce the Demo in 30 Seconds
 
-### Option A: Zero-Install 1-Click Browser Demo
+### Option A: 1-Click Browser Policy & Receipt Sandbox (Zero Install)
 
-Open [https://proofvisor.com/site-rules/?demo=1](https://proofvisor.com/site-rules/?demo=1) to run the full Site Rules + Netool + ODIS v3 receipt flow with zero install and zero login:
+Open [https://proofvisor.com/site-rules/?demo=1](https://proofvisor.com/site-rules/?demo=1) to run the live Site Rules + Netool + ODIS v3 receipt sandbox with zero install and zero login:
 
-- Automatically loads a sample Netool audit JSON and scans `docs.stripe.com` live (`robots.txt` and `llms.txt`).
+- Automatically loads a sample Netool audit JSON and fetches `docs.stripe.com` (`robots.txt` and `llms.txt`) live.
 - Evaluates governed read vs. write actions and seals an ODIS v3 Ed25519 receipt binding the Netool evidence hash.
 - Verifies the Ed25519 signature locally in your browser using Web Crypto (RFC 8785 JCS) and lets you click **Simulate 1-Byte Tamper** immediately to watch verification fail.
 - Try another site directly with [https://proofvisor.com/site-rules/?demo=1&domain=netyon.co.il](https://proofvisor.com/site-rules/?demo=1&domain=netyon.co.il) or any public domain via `?demo=1&domain=<host>`.
 
-### Option B: Local Workbench (Your Own Ed25519 Key, 2 Commands)
+### Option B: Real Live Routed MCP Proxy Traffic on Your Machine (2 Commands)
 
 ```sh
 curl -fsSL https://proofvisor.com/install.sh | sh
 pvctl site-rules
 ```
 
-This starts `proofvisord` on loopback, auto-generates a local Ed25519 signing key, watches `~/Downloads` for Netool Chrome extension JSON exports, and opens the local dashboard pre-authenticated on the **Test & Seal Receipt** tab with `docs.stripe.com` prefilled (no manual token copy-paste needed).
+This starts `proofvisord` on loopback together with a real loopback MCP web-tool upstream server, auto-generates a local Ed25519 signing key, watches `~/Downloads` for Netool Chrome extension JSON exports, and opens the local dashboard pre-authenticated on the **Run Live Proxied Traffic (/mcp) & Seal Receipt** tab (no manual token copy-paste needed).
+
+- Run an automated end-to-end live MCP proxy proof directly from the terminal (forwards real `fetch_page` read through `POST /mcp`, blocks `submit_form` write fail-closed with 0 upstream write hits, seals an Ed25519 receipt via `DELETE /mcp`, and verifies it cryptographically):
+  ```sh
+  pvctl site-rules --test-proxy docs.stripe.com
+  ```
+- Route real AI agents (Claude Code, Cursor, or Playwright MCP) through `http://127.0.0.1:8484/mcp`, or connect your own upstream MCP server:
+  ```sh
+  pvctl site-rules --mcp-upstream http://127.0.0.1:8931/mcp
+  ```
 
 ## Install
 
