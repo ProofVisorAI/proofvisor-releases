@@ -26,8 +26,8 @@ To help us reproduce and resolve the issue quickly, please include:
 ## Scope
 
 In scope:
-- `proofvisord` and `pvctl` release binaries (policy enforcement, fail-closed guarantees, Ed25519 receipt signing and verification, Site Rules enforcement, admin and proxy APIs)
-- `https://proofvisor.com` and `https://api.proofvisor.com` (Console, Site Rules Playground, Offline Receipt Verifier, hosted API)
+- `proofvisord` and `pvctl` release binaries (policy enforcement, fail-closed guarantees, cryptographic receipt signing and verification, Site Rules enforcement)
+- `https://proofvisor.com` and `https://api.proofvisor.com` (Console, Interactive Demo, Site Rules Playground, Offline Receipt Verifier, hosted API)
 - Release distribution integrity (`install.sh`, release archives, `SHA256SUMS`)
 
 ## Verifying Releases
