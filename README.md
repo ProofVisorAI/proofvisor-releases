@@ -2,6 +2,26 @@
 
 Official prebuilt binary releases and SHA-256 checksums for ProofVisor (`proofvisord` and `pvctl`), the fail-closed runtime firewall and cryptographic attestation proxy for AI agents.
 
+## Reproduce the Demo in 30 Seconds
+
+### Option A: Zero-Install 1-Click Browser Demo
+
+Open [https://proofvisor.com/site-rules/?demo=1](https://proofvisor.com/site-rules/?demo=1) to run the full Site Rules + Netool + ODIS v3 receipt flow with zero install and zero login:
+
+- Automatically loads a sample Netool audit JSON and scans `docs.stripe.com` live (`robots.txt` and `llms.txt`).
+- Evaluates governed read vs. write actions and seals an ODIS v3 Ed25519 receipt binding the Netool evidence hash.
+- Verifies the Ed25519 signature locally in your browser using Web Crypto (RFC 8785 JCS) and lets you click **Simulate 1-Byte Tamper** immediately to watch verification fail.
+- Try another site directly with [https://proofvisor.com/site-rules/?demo=1&domain=netyon.co.il](https://proofvisor.com/site-rules/?demo=1&domain=netyon.co.il) or any public domain via `?demo=1&domain=<host>`.
+
+### Option B: Local Workbench (Your Own Ed25519 Key, 2 Commands)
+
+```sh
+curl -fsSL https://proofvisor.com/install.sh | sh
+pvctl site-rules
+```
+
+This starts `proofvisord` on loopback, auto-generates a local Ed25519 signing key, watches `~/Downloads` for Netool Chrome extension JSON exports, and opens the local dashboard pre-authenticated on the **Test & Seal Receipt** tab with `docs.stripe.com` prefilled (no manual token copy-paste needed).
+
 ## Install
 
 Install the latest signed release for Linux (x86_64/arm64 static musl) or macOS (Apple Silicon / Intel):
