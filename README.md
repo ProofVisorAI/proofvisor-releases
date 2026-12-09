@@ -26,11 +26,11 @@ Or run the guided interactive setup for full proxy configuration:
 pvctl setup
 ```
 
-From the local dashboard, scan any domain's `robots.txt` and `llms.txt`, optionally attach a Netool evidence scan, run a governed action test, seal an ODIS v3 Ed25519 receipt, and verify it in one click.
+From the local dashboard, scan any domain's `robots.txt` and `llms.txt`, click Export JSON in the Netool Chrome extension (automatically ingested from `~/Downloads` when present, or upload manually), run a governed action test, seal an ODIS v3 Ed25519 receipt, and verify it in one click.
 
 ## Browser Tools (No Install Required)
 
-- **Site Rules Playground:** [proofvisor.com/site-rules/](https://proofvisor.com/site-rules/)
+- **Site Rules Playground:** [proofvisor.com/site-rules/](https://proofvisor.com/site-rules/) (also supports 1-click Netool handoff via `#netool=<base64url>` or `postMessage` `{ type: "proofvisor:netool-audit", payload }`)
 - **Offline Receipt Verifier:** [proofvisor.com/verify/](https://proofvisor.com/verify/)
 - **ProofVisor Console:** [proofvisor.com/app/](https://proofvisor.com/app/)
 
